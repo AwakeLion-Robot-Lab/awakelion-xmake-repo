@@ -12,7 +12,7 @@ please refer to [xmake remote package generation docs](https://xmake.io/zh/guide
 
 #### STEP 2: local test
 
-I already configured relevant test scripts from [xmake-repo](https://github.com/xmake-io/xmake-repo/tree/dev/scripts) completely, so just refer to [xmake remote package local test docs](https://xmake.io/zh/guide/package-management/package-distribution.html#local-test).
+I already configured relevant test scripts from [xmake-repo](https://github.com/xmake-io/xmake-repo/tree/dev/scripts) completely, so just refer to [xmake remote package local test docs](https://xmake.io/guide/package-management/package-distribution.html#local-test).
 
 #### STEP 3: commit and push
 

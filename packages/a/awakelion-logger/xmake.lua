@@ -8,6 +8,7 @@ package("awakelion-logger")
 
     add_urls("https://github.com/AwakeLion-Robot-Lab/awakelion-logger.git")
 
+    add_versions("1.2.0", "9ccd5232510baf2f558c20a18d3709be60090926")
     add_versions("1.1.0", "79386302c6e443a6c64160339136153fb88196ad")
     add_versions("1.0.2", "bde6e96539dc58b324c0699dd545e63eb43cf049")
     add_versions("1.0.1", "2d10e1273e0c73ec618a579807c74ea7f61a08ca")

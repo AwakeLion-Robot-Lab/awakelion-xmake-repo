@@ -12,7 +12,7 @@
 
 #### 第二步：本地测试
 
-我已经完整配置了来自 [xmake-repo](https://github.com/xmake-io/xmake-repo/tree/dev/scripts) 的相关测试脚本，因此请直接参考 [xmake 远程包本地测试文档](https://xmake.io/zh/guide/package-management/package-distribution.html#local-test)。
+我已经完整配置了来自 [xmake-repo](https://github.com/xmake-io/xmake-repo/tree/dev/scripts) 的相关测试脚本，因此请直接参考 [xmake 远程包本地测试文档](https://xmake.io/zh/guide/package-management/package-distribution.html#%E6%9C%AC%E5%9C%B0%E6%B5%8B%E8%AF%95)。
 
 #### 第三步：提交与推送
 
