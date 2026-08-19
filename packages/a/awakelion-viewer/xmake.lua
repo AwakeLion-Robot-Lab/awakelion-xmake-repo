@@ -8,6 +8,7 @@ package("awakelion-viewer")
 
     add_urls("https://github.com/AwakeLion-Robot-Lab/awakelion-viewer.git")
 
+    add_versions("1.0.1", "569117fbedac710ee977030d93bdf5b3669e9ff4")
     add_versions("1.0.0", "3310e1fe2a100d9f82a4276b25058f949f939da9")
 
 
