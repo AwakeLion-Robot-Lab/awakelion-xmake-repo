@@ -5,6 +5,7 @@ package("rapidyaml")
 
     set_urls("https://github.com/biojppm/rapidyaml.git")
 
+    add_versions("0.11.0", "fc1ed83c1c771fcd5ecf8664955a48419b04a598")
     add_versions("0.10.0", "653eac9741c7728f2a87435b981737894149e002")
 
     add_configs("tab_tokens", {description = "Enable parsing of tabs after ':' and '-'. This is costly and disabled by default.", default = false, type = "boolean"})
