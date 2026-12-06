@@ -5,6 +5,7 @@ package("rapidyaml")
 
     set_urls("https://github.com/biojppm/rapidyaml.git")
 
+    add_versions("0.15.1", "dd2e66011a5a6090cb308829e8ebc6be6bdedd11")
     add_versions("0.15.0", "e80ab40670a16fd70a3972cb77e59f280670f581")
     add_versions("0.14.0", "11fa21d3fd3ca4a65df2c0e8b59fa0cc3b5c1642")
     add_versions("0.13.0", "9f930c50c98bc1e233d297accb76b25359b27780")
