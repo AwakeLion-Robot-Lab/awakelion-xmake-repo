@@ -4,9 +4,10 @@ package("miniawarch")
     set_description("Lightweight C++20 real-time robotics framework for resource-constrained Linux boards.")
     set_license("Apache-2.0")
 
-    add_urls("https://github.com/AwakeLion-Robot-Lab/miniAWARCH.git")
+    add_urls("https://github.com/AwakeLion-Robot-Lab/miniAWARCH/archive/refs/tags/$(version).tar.gz",
+             "https://github.com/AwakeLion-Robot-Lab/miniAWARCH.git")
 
-    add_versions("0.0.1-alpha", "9962bf543ef304ce236a79585b4a3d30d95f4133")
+    add_versions("v0.0.1-alpha", "d66e457696457973b2dce3c81150ef5a825bafc0388b7bf3b1adb2ca768bc7bf")
 
     add_configs("web", {description = "Enable zenoh-pico remote transport wrappers.", default = true, type = "boolean"})
     add_configs("msgs", {description = "Generate and install built-in FlatBuffers message headers.", default = true, type = "boolean"})
@@ -124,14 +125,22 @@ package("miniawarch")
         local extra_includes = {}
         local extra_checks = {}
         if package:config("msgs") then
+            table.insert(extra_includes, '#include "miniawarch/comm/msg/header_traits.hpp"')
             table.insert(extra_includes, '#include "miniawarch/comm/msg/imu_traits.hpp"')
             table.insert(extra_includes, '#include "miniawarch/comm/msg/log_traits.hpp"')
+            table.insert(extra_includes, '#include "miniawarch/comm/msg/servo_traits.hpp"')
             table.insert(extra_checks, [[
+                static_assert(mar::RawPODMessageCpt<mar::msg::Header>);
                 static_assert(mar::RawPODMessageCpt<mar::msg::Imu>);
+                static_assert(mar::RawPODMessageCpt<mar::msg::Servo>);
                 static_assert(mar::comm::HasSerializerTraitsCpt<mar::msg::LogT>);
+                mar::msg::Header hdr {};
                 mar::msg::Imu imu {};
+                mar::msg::Servo servo {};
                 mar::msg::LogT log {};
+                (void)hdr;
                 (void)imu;
+                (void)servo;
                 (void)log;
             ]])
         end
@@ -155,14 +164,35 @@ package("miniawarch")
                     std::byte{'7'}, std::byte{'8'}, std::byte{'9'},
                 };
                 static_assert(mar::CRC32C::compute(kCheck) == 0xe3069283U);
+                static_assert(mar::toString(mar::ServiceError::Timeout) == "Timeout");
+                static_assert(mar::toString(mar::LifecycleState::Running) == "Running");
+                static_assert(mar::toString(mar::FaultPolicy::ShutdownAll) == "ShutdownAll");
                 mar::MPMCQueue<int> queue(8);
                 auto cfg = mar::YAMLConfig::fromString("rate_hz: 1000\n");
+                auto urdf_model = mar::urdf::Model::fromString("<robot name=\"pkg\"><link name=\"base\"/></robot>", nullptr);
                 auto tf = mar::tf::Transform<double>::identity();
                 auto format = mar::TCPLogFormat::JSONLine;
+                mar::Logger::Ptr logger_ptr {};
+                mar::UART uart;
+                mar::GPIO gpio;
+                mar::SPI spi;
+                mar::PWM pwm;
+                mar::Lifecycle lifecycle("pkg_test");
+                mar::Node node("pkg_node");
+                mar::Executor executor;
                 (void)queue;
                 (void)cfg;
+                (void)urdf_model;
                 (void)tf;
                 (void)format;
+                (void)logger_ptr;
+                (void)uart;
+                (void)gpio;
+                (void)spi;
+                (void)pwm;
+                (void)lifecycle;
+                (void)node;
+                (void)executor;
                 %s
             }
         ]], table.concat(extra_includes, "\n"), table.concat(extra_checks, "\n"))
